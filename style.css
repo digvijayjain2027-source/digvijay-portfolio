@@ -1,0 +1,84 @@
+:root{
+  --bg:#000;
+  --ink:#f2efe9;
+  --muted:rgba(242,239,233,.55);
+  --accent:#ff2a2a;
+  --blue:#4aa8ff;
+  --font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* tall scroll track; the stage sticks inside it */
+#track{height:1300vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;background:#000}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:3}
+
+#video{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage::after{ /* soft vignette so the frame sinks into the black page */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%);
+}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+
+/* nav */
+#nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+  padding:clamp(16px,3vw,32px) clamp(18px,4vw,56px);z-index:3;transition:opacity .2s}
+.logo{font-weight:700;letter-spacing:.18em;font-size:14px;color:var(--accent)}
+#nav nav{display:flex;gap:clamp(18px,3vw,40px)}
+#nav nav a{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);padding:8px 0;transition:color .2s}
+#nav nav a:hover,#nav nav a:focus-visible{color:var(--ink)}
+a:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+
+/* hero copy */
+#hero-copy{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(28px,8vh,88px);z-index:3;max-width:min(90vw,640px);will-change:opacity,transform}
+#hero-copy h1{font-size:clamp(30px,5.2vw,76px);line-height:.95;font-weight:800;letter-spacing:-.03em;text-transform:uppercase}
+
+/* quote, bottom right */
+#quote{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(28px,8vh,88px);z-index:3;max-width:min(42vw,260px);text-align:right;will-change:opacity}
+#quote .dash{display:block;width:28px;height:1px;background:var(--accent);margin:0 0 14px auto}
+.q-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.q-text{font-size:11px;letter-spacing:.14em;line-height:1.7;text-transform:uppercase;color:var(--ink)}
+
+/* connect links, bottom left */
+#socials{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(16px,3.5vh,36px);z-index:4;list-style:none;display:flex;gap:clamp(16px,2.4vw,32px);will-change:opacity}
+#socials a{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#ff4a4a;padding:6px 0;text-shadow:0 0 10px rgba(0,0,0,.8);transition:color .2s}
+#socials a:hover,#socials a:focus-visible{color:var(--ink)}
+
+/* scroll hint: mouse with a moving wheel */
+#scroll-hint{position:absolute;left:50%;bottom:clamp(14px,3.5vh,34px);transform:translateX(-50%);z-index:3;pointer-events:none;will-change:opacity}
+.mouse{display:block;position:relative;width:28px;height:46px;border:2px solid #f2efe9;border-radius:16px;
+  background:rgba(0,0,0,.55);box-shadow:0 0 0 7px rgba(0,0,0,.28),0 0 22px rgba(0,0,0,.7)}
+.wheel{position:absolute;left:50%;top:8px;width:4px;height:10px;margin-left:-2px;border-radius:2px;background:var(--accent);
+  animation:wheel 1.7s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}20%{opacity:1}75%{opacity:1;transform:translateY(14px)}100%{opacity:0;transform:translateY(18px)}}
+
+#bang-copy{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:14vh;z-index:3;pointer-events:none;opacity:0}
+#bang-copy p{font-size:clamp(14px,2.4vw,22px);letter-spacing:.6em;text-transform:uppercase;color:#fff;text-shadow:0 0 24px rgba(74,168,255,.9)}
+/* only used with ?dust=1: shown beside the figure once the dust has formed you */
+#welcome-copy{position:absolute;left:clamp(18px,5vw,72px);top:56%;z-index:3;pointer-events:none;opacity:0}
+#welcome-copy p{font-size:clamp(13px,1.7vw,22px);line-height:1.9;letter-spacing:.5em;text-transform:uppercase;color:#fff;text-shadow:0 0 24px rgba(74,168,255,.9)}
+@media (max-width:640px){ #welcome-copy{top:auto;bottom:8vh;left:50%;transform:translateX(-50%);text-align:center} }
+
+#progress{position:absolute;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);width:2px;height:96px;background:rgba(255,255,255,.12);z-index:3}
+#progress i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;
+  font-size:clamp(40px,8vw,96px);font-weight:800;letter-spacing:-.03em;color:var(--ink);transition:opacity .5s .1s,visibility 0s .6s}
+#loader i{font-style:normal;color:var(--accent);margin-left:.08em}
+#loader.done{opacity:0;visibility:hidden}
+
+@media (max-width:640px){
+  #nav nav a:nth-child(n+3){display:none}
+  #progress{display:none}
+  #quote{display:none}
+  #scroll-hint{left:auto;right:clamp(18px,5vw,28px);transform:none}
+  #hero-copy{bottom:clamp(64px,11vh,96px)}
+  #hero-copy h1{font-size:clamp(28px,9vw,44px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .wheel{animation:none;opacity:1;transform:translateY(4px)}
+}
